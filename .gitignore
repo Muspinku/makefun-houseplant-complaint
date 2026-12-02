@@ -1,0 +1,3 @@
+# Local run output — never part of the submitted commit.
+out/
+/output/
