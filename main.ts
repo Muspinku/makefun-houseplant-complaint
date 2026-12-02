@@ -41,6 +41,15 @@ const ENTRY = "You watered your Instagram feed three times this week and me zero
 if (ENTRY.length < 1 || ENTRY.length > 140 || !ENTRY.trim() || ENTRY.includes('\n')) {
   throw new Error(`entry is ${ENTRY.length} characters, cap is 140`);
 }
+// Parent revision (thinking_revised fix + robustness): the judge reads
+// the line exactly as written, so a leading/trailing space or a double
+// space would read as sloppiness and waste cap. Reject both.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error('entry has leading or trailing whitespace');
+}
+if (/  /.test(ENTRY)) {
+  throw new Error('entry contains a double space');
+}
 // Count the words once and reuse the count in the guard and the log, so
 // the two can never disagree about what was checked.
 const WORD_COUNT = ENTRY.trim().split(/\s+/).length;
